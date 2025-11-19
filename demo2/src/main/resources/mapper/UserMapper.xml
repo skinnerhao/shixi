@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.UserMapper">
+    <update id="deductBalance">
+        UPDATE user
+        SET balance = balance - #{money}
+        <where>
+                id = #{id}
+            AND balance >= #{money}
+            AND #{money}>0
+        </where>
+    </update>
+
+    <select id="selectUserPage" resultType="com.example.demo.entity.User">
+        select
+        u.*
+        from user u
+        <where>
+            <if test="user.username!=null and user.username!=''">
+                AND u.username like '%${user.username}%'
+            </if>
+            <if test="user.gender!=null and user.gender!=''">
+                AND u.gender like '%${user.gender}%'
+            </if>
+            <if test="user.province_id!=null and user.province_id!=''">
+                AND u.province_id like '%${user.province_id}%'
+            </if>
+            <if test="user.city_id!=null and user.city_id!=''">
+                AND u.city_id like '%${user.city_id}%'
+            </if>
+            <if test="user.district_id!=null and user.district_id!=''">
+                AND u.district_id like '%${user.district_id}%'
+            </if>
+            <if test="user.status!=null">
+                AND u.status = #{user.status}
+            </if>
+            <if test="user.deleted!=null">
+                AND u.deleted = #{user.deleted}
+            </if>
+            <if test="user.address!=null and user.address!=''">
+                AND u.address like '%${user.address}%'
+            </if>
+
+        </where>
+        ORDER BY u.id ASC//根据id升序
+    </select>
+</mapper>

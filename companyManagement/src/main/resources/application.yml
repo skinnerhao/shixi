@@ -1,0 +1,49 @@
+# ???? WEB ????
+server:
+  port: 8080
+
+# ?????
+spring:
+  mvc:
+    path match:
+      matching-strategy: ant_path_matcher
+  datasource:
+    url: jdbc:mysql://localhost:3306/companymanagement?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&tinyInt1isBit=false&rewriteBatchedStatements=true?serverTimezone=Asia/Shanghai?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&tinyInt1isBit=false&rewriteBatchedStatements=true
+    username: root
+    password: 190706
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+#??mybatisplus
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.example.demo.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    default-fetch-size: 1000
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+      db-type: mysql
+      table-prefix:
+      dialect-type: mysql
+
+
+#Swagger??
+swagger:
+  enable: true
+  title: demo
+  description: demo
+  version: 1.0.0
+
+  contact: Admin
+  termsOfService: 2122634597@qq.com
+
+logging:
+  level:
+    com.example.demo: debug
